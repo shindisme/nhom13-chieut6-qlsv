@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kiệt Lặc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        form input {
+            padding: 8px;
+        }
+
+        form button {
+            grid-column: span 2;
+            padding: 10px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        table th {
+            background: #007bff;
+            color: white;
+        }
+
+        img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Quản Lý Sinh Viên</h1>
+
+    <div class="container">
+        <form id="studentForm">
+            <input type="hidden" id="id">
+            <input type="text" id="name" placeholder="Họ tên" required>
+            <input type="text" id="phone" placeholder="Số điện thoại" required>
+            <input type="text" id="email" placeholder="Email" required>
+            <input type="text" id="avatar" placeholder="Link avatar" required>
+            <button type="submit">Lưu sinh viên</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Avatar</th>
+                    <th>Tên</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const API_URL = "https://698591fe6964f10bf2539bcc.mockapi.io/api/v1/sinhvien";
+        const tableBody = document.getElementById("studentTable");
+        const form = document.getElementById("studentForm");
+
+        // Load danh sách
+        function loadStudents() {
+            fetch(API_URL)
+                .then(res => res.json())
+                .then(data => {
+                    tableBody.innerHTML = "";
+                    data.forEach(sv => {
+                        tableBody.innerHTML += `
+            <tr>
+              <td>${sv.id}</td>
+              <td><img src="${sv.avatar}" /></td>
+              <td>${sv.name}</td>
+              <td>${sv.phone}</td>
+              <td>${sv.email}</td>
+              <td>
+                <button class="btn btn-edit" onclick="editStudent('${sv.id}')">Sửa</button>
+                <button class="btn btn-delete" onclick="deleteStudent('${sv.id}')">Xóa</button>
+              </td>
+            </tr>
+          `;
+                    });
+                });
+        }
+
+        loadStudents();
+
+        // Thêm / Cập nhật
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const id = document.getElementById("id").value;
+            const student = {
+                name: document.getElementById("name").value,
+                phone: document.getElementById("phone").value,
+                email: document.getElementById("email").value,
+                avatar: document.getElementById("avatar").value
+            };
+
+            if (id) {
+                // UPDATE
+                fetch(`${API_URL}/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(student)
+                }).then(() => {
+                    form.reset();
+                    loadStudents();
+                });
+            } else {
+                // CREATE
+                fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(student)
+                }).then(() => {
+                    form.reset();
+                    loadStudents();
+                });
+            }
+        });
+
+        // Lấy dữ liệu để sửa
+        function editStudent(id) {
+            fetch(`${API_URL}/${id}`)
+                .then(res => res.json())
+                .then(sv => {
+                    document.getElementById("id").value = sv.id;
+                    document.getElementById("name").value = sv.name;
+                    document.getElementById("phone").value = sv.phone;
+                    document.getElementById("email").value = sv.email;
+                    document.getElementById("avatar").value = sv.avatar;
+                });
+        }
+
+        // Xóa
+        function deleteStudent(id) {
+            if (confirm("Bạn có chắc muốn xóa sinh viên này không?")) {
+                fetch(`${API_URL}/${id}`, {
+                    method: "DELETE"
+                }).then(() => loadStudents());
+            }
+        }
+    </script>
+
+</body>
+
+</html>
