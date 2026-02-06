@@ -1,0 +1,152 @@
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f8;
+                padding: 20px;
+            }
+
+            h1 {
+                text-align: center;
+            }
+
+            .container {
+                max-width: 1000px;
+                margin: auto;
+                background: #fff;
+                padding: 20px;
+                border-radius: 8px;
+            }
+
+            form {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            form input {
+                padding: 8px;
+            }
+
+            form button {
+                grid-column: span 2;
+                padding: 10px;
+                cursor: pointer;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 4px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            table th,
+            table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: center;
+            }
+
+            table th {
+                background: #007bff;
+                color: white;
+            }
+
+            img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .btn {
+                padding: 5px 10px;
+                margin: 2px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            .btn-edit {
+                background: #ffc107;
+            }
+
+            .btn-delete {
+                background: #dc3545;
+                color: white;
+            }
+
+            .team-section {
+                background: #ffffff;
+                padding: 25px;
+                border-radius: 10px;
+                margin-bottom: 40px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            }
+
+            .team-title {
+                text-align: center;
+                color: #007bff;
+                font-size: 22px;
+                margin-bottom: 25px;
+                text-transform: uppercase;
+            }
+
+            .member-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+
+            .member-column {
+                display: flex;
+                flex-direction: column;
+            }
+
+
+            .member-item {
+                background: #f8f9fa;
+                border-left: 5px solid #007bff;
+                padding: 12px 15px;
+                border-radius: 6px;
+                margin-bottom: 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                transition: all 0.2s ease-in-out;
+            }
+
+            .member-item:hover {
+                background: #eef4ff;
+                transform: translateX(3px);
+            }
+
+            .member-name {
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .mssv-badge {
+                background: #007bff;
+                color: #ffffff;
+                padding: 5px 12px;
+                border-radius: 20px;
+                font-size: 13px;
+                white-space: nowrap;
+            }
+
+            @media (max-width: 768px) {
+                .member-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .member-item {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 6px;
+                }
+            }
